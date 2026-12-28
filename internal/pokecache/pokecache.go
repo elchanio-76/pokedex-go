@@ -30,11 +30,11 @@ func (c *Cache) reap(t time.Duration) {
 		}
 }
 
-func NewCache(interval int) *Cache {
+func NewCache(interval time.Duration) *Cache {
 	c := Cache{
 		Entries: make(map[string]cacheEntry),
 	}
-	go c.reap(time.Duration(interval) * time.Millisecond)
+	go c.reap(interval)
 
 	return &c
 }

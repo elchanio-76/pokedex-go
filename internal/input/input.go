@@ -70,6 +70,10 @@ type termReader struct {
 
 func NewTerminalReader() Terminal {
 	fd := int(os.Stdin.Fd())
+	if !term.IsTerminal(fd) {
+		return NewLineReader()
+	}
+
 	oldState, err := term.MakeRaw(fd)
 	if err != nil {
 					panic(err)
@@ -183,4 +187,3 @@ func (tr *termReader) readByte() (byte, error) {
     _, err := os.Stdin.Read(buf)
     return buf[0], err
 }
-

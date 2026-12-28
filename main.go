@@ -4,6 +4,7 @@ import (
 	_ "bufio"
 	"fmt"
 	"os"
+	"time"
 
 	"pokedex-go/internal/input"
 	"pokedex-go/internal/pokeapi"
@@ -296,9 +297,10 @@ func commandVisit(cfg *Config, args []string, t input.Terminal) error {
 }
 
 type CommandRegistry map[string]cliCommand
+const DEFAULT_CACHE_EXPIRATION_MINUTES = 5
 
 var commandRegistry CommandRegistry
-var cache = pokecache.NewCache(5 * 60 * 1000)
+var cache = pokecache.NewCache(time.Duration(DEFAULT_CACHE_EXPIRATION_MINUTES) * time.Minute)
 
 func init() {
 	commandRegistry = CommandRegistry{

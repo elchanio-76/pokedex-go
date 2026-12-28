@@ -529,7 +529,7 @@ func CatchPokemon(pokemonName string, c *pokecache.Cache) (success bool, e error
 	chance := rand.Float64()
 	threshold := 20 / float64(pokemon.BaseExperience)
 	success = chance < threshold
-	//fmt.Printf("Chance: %f - Threshold: %f\n", chance, threshold)
+	fmt.Printf("Chance: %f - Threshold: %f\n", chance, threshold)
 
 	return success, nil
 }
